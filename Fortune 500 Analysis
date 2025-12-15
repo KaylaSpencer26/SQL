@@ -1,0 +1,36 @@
+-- Finding a company w/ the best benefits. Looking for a company to apply that has healthcare benefits, 20 or more days of of PTO, and 5 or more weeks of maternity leave. 
+ 
+ SELECT*
+ FROM fortune_companies
+ WHERE healthcare_benefits = 1 
+ AND paid_time_off_days >= 20 
+ AND maternity_leave_weeks >=5; 
+ 
+ -- Finding the amount of revenue the company makes per employee and displaying that rounded. 
+ SELECT company_name 
+ , revenue/employees AS revenue_per_employee  
+ ,ROUND(revenue/employees *100,1) AS rounded_rpe
+ FROM fortune_companies;  
+ 
+-- Using CASE to display the different company sizes and catagorizing them 
+SELECT company_name
+, employees
+,CASE 
+WHEN employees >=5000 THEN "large company" 
+WHEN employees >=2000 THEN "medium company"
+ELSE "Small company"  
+END AS company_size
+FROM fortune_companies;
+
+-- averaging the revenue from companies and grouping them by industry and further seperating into those that average over 100
+SELECT industry
+,AVG (revenue) AS average_revenue 
+FROM fortune_companies
+GROUP BY industry  
+HAVING AVG(revenue) >100; 
+
+--Which tech company makes the most money 
+
+SELECT company_name,revenue 
+,MAX (revenue)
+FROM fortune_companies; 
