@@ -10,4 +10,15 @@ LEFT JOIN reservations
 ON vips.member_id = reservations.member_id  
 LEFT JOIN hotels 
 ON hotels.hotel_id = reservations.hotel
-ORDER BY vips.last_name;
+ORDER BY vips.last_name; 
+
+SELF JOIN: Display the first and last names of each VIP member providing feedback and the first and last names of their assigned recipient.
+SELECT
+    reviewer.first_name AS reviewer_first_name,
+    reviewer.last_name AS reviewer_last_name,
+    recipient.first_name AS recipient_first_name,
+    recipient.last_name AS recipient_last_name
+FROM vips AS reviewer
+JOIN vips AS recipient
+    ON reviewer.provides_feedback_to = recipient.member_id;
+
