@@ -1,7 +1,7 @@
 Climate Change Conference Project 
 https://www.db-fiddle.com/f/pxMci1sLL945KHKYvpe9W6/1 
 
-LEFT JOIN 
+LEFT JOIN: the first and last names of members and the hotels they are staying at and order by last names. 
 SELECT vips.last_name, 
 vips.first_name,  
 hotels.hotel_name
