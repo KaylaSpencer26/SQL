@@ -20,5 +20,43 @@ SELECT
     recipient.last_name AS recipient_last_name
 FROM vips AS reviewer
 JOIN vips AS recipient
-    ON reviewer.provides_feedback_to = recipient.member_id;
+    ON reviewer.provides_feedback_to = recipient.member_id; 
+
+
+SELECT* 
+FROM vips 
+LIMIT 5; 
+
+SELECT* 
+FROM reservations  
+LIMIT 5; 
+
+SELECT * 
+FROM events 
+LIMIT 5; 
+
+SELECT * 
+FROM hotels 
+LIMIT 5;  
+
+--Which VIP guests have hotel reservations, and which hotels are they staying at? List the guests alphabetically by last name. 
+
+SELECT vips.last_name, 
+vips.first_name,  
+hotels.hotel_name
+FROM vips 
+LEFT JOIN reservations 
+ON vips.member_id = reservations.member_id  
+LEFT JOIN hotels 
+ON hotels.hotel_id = reservations.hotel
+ORDER BY vips.last_name; 
+
+SELECT  
+reviewer.first_name AS reviewer_first_name, 
+reviewer.last_name As reviewer_last_name, 
+recipient.first_name AS recipient_first_name, 
+recipient.last_name AS recipient_last_name  
+FROM vips AS reviewer 
+JOIN vips AS recipient 
+ON reviewer.provides_feedback_to = recipient.member_id; 
 
