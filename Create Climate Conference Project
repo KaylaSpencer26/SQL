@@ -20,7 +20,21 @@ SELECT
     recipient.last_name AS recipient_last_name
 FROM vips AS reviewer
 JOIN vips AS recipient
-    ON reviewer.provides_feedback_to = recipient.member_id; 
+    ON reviewer.provides_feedback_to = recipient.member_id;  
+
+INNER JOIN: Display the first and last names of VIP members who have a hotel reservation, along with the name of the hotel where they are staying. 
+SELECT
+    vips.last_name,
+    vips.first_name,
+    hotels.hotel_name
+FROM vips
+INNER JOIN reservations
+    ON vips.member_id = reservations.member_id
+INNER JOIN hotels
+    ON hotels.hotel_id = reservations.hotel
+ORDER BY vips.last_name; 
+
+Multiple JOINs: Display VIP members' first and last names, the hotel they're staying at, and the events they're attending.
 
 
 SELECT* 
