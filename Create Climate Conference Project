@@ -74,24 +74,6 @@ GROUP BY events.event_name
 ORDER BY vip_count DESC; 
 
 
-SELECT* 
-FROM vips 
-LIMIT 5; 
-
-SELECT* 
-FROM reservations  
-LIMIT 5; 
-
-SELECT * 
-FROM events 
-LIMIT 5; 
-
-SELECT * 
-FROM hotels 
-LIMIT 5;  
-
-
-
 
 
 
