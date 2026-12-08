@@ -47,7 +47,22 @@ INNER JOIN hotels
     ON hotels.hotel_id = reservations.hotel
 INNER JOIN events
     ON events.event_id = vips.event
-ORDER BY vips.last_name;
+ORDER BY vips.last_name; 
+
+Display the first and last names of VIP members attending a panel event who have RSVP'd to either the welcome event or the dinner (or both).
+
+SELECT 
+vips.last_name, 
+vips.first_name  
+FROM vips 
+LEFT JOIN reservations 
+ON vips.member_id = reservations.member_id 
+LEFT JOIN events  
+ON events.event_id = vips.event  
+WHERE events.event_type = 'Panel'  
+AND (reservations.welcome_rsvp = 1 
+OR reservations.dinner_rsvp = 1)
+ORDER BY vips.last_name; 
 
 
 SELECT* 
