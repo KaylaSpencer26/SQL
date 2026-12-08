@@ -49,8 +49,7 @@ INNER JOIN events
     ON events.event_id = vips.event
 ORDER BY vips.last_name; 
 
-Display the first and last names of VIP members attending a panel event who have RSVP'd to either the welcome event or the dinner (or both).
-
+Filtering VIPs by Panel Attendance and RSVP Status: Display the first and last names of VIP members attending a panel event who have RSVP'd to either the welcome event or the dinner (or both).
 SELECT 
 vips.last_name, 
 vips.first_name  
@@ -62,7 +61,17 @@ ON events.event_id = vips.event
 WHERE events.event_type = 'Panel'  
 AND (reservations.welcome_rsvp = 1 
 OR reservations.dinner_rsvp = 1)
-ORDER BY vips.last_name; 
+ORDER BY vips.last_name;  
+
+Count VIP Members by Event: Display each event name and the total number of VIP members assigned to that event, ordered from the event with the most VIP members to the fewest.
+SELECT 
+events.event_name,  
+COUNT(vips.member_id) AS vip_count 
+FROM events  
+LEFT JOIN vips 
+ON vips.event = events.event_id 
+GROUP BY events.event_name 
+ORDER BY vip_count DESC; 
 
 
 SELECT* 
