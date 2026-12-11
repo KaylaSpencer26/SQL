@@ -14,39 +14,39 @@ ORDER BY vips.last_name;
 
 SELF JOIN: Display the first and last names of each VIP member providing feedback and the first and last names of their assigned recipient.
 SELECT
-    reviewer.first_name AS reviewer_first_name,
-    reviewer.last_name AS reviewer_last_name,
-    recipient.first_name AS recipient_first_name,
-    recipient.last_name AS recipient_last_name
+reviewer.first_name AS reviewer_first_name,
+reviewer.last_name AS reviewer_last_name,
+recipient.first_name AS recipient_first_name,
+recipient.last_name AS recipient_last_name
 FROM vips AS reviewer
 JOIN vips AS recipient
-    ON reviewer.provides_feedback_to = recipient.member_id;  
+ON reviewer.provides_feedback_to = recipient.member_id;  
 
 INNER JOIN: Display the first and last names of VIP members who have a hotel reservation, along with the name of the hotel where they are staying. 
 SELECT
-    vips.last_name,
-    vips.first_name,
-    hotels.hotel_name
+vips.last_name,
+vips.first_name,
+hotels.hotel_name
 FROM vips
 INNER JOIN reservations
-    ON vips.member_id = reservations.member_id
+ON vips.member_id = reservations.member_id
 INNER JOIN hotels
-    ON hotels.hotel_id = reservations.hotel
+ON hotels.hotel_id = reservations.hotel
 ORDER BY vips.last_name; 
 
 Multiple JOINs: Display VIP members' first and last names, the hotel they're staying at, and the events they're attending.  
 SELECT
-    vips.last_name,
-    vips.first_name,
-    hotels.hotel_name,
-    events.event_name
+vips.last_name,
+vips.first_name,
+hotels.hotel_name,
+events.event_name
 FROM vips
 INNER JOIN reservations
-    ON vips.member_id = reservations.member_id
+ON vips.member_id = reservations.member_id
 INNER JOIN hotels
-    ON hotels.hotel_id = reservations.hotel
+ON hotels.hotel_id = reservations.hotel
 INNER JOIN events
-    ON events.event_id = vips.event
+ON events.event_id = vips.event
 ORDER BY vips.last_name; 
 
 Filtering VIPs by Panel Attendance and RSVP Status: Display the first and last names of VIP members attending a panel event who have RSVP'd to either the welcome event or the dinner (or both).
